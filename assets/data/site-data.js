@@ -15,7 +15,7 @@ window.MARICOLOR_DATA = {
     "description": "完璧主義の努力家なお嬢様。「〜ですわ」と上品に話すけれど、賑やかなメンバーたちに振り回されて「おだまり！」とツッコミを入れることも多い。料理だけはちょっぴり苦手。",
     "callingNotes": "うると →「うるとくん」、海老沢 →「えびさわくん」",
     "designNotes": "黒〜暗いこげ茶の腰までのロングストレート、眉上ぱっつん前髪。白い長袖シャツ＋赤い細長いリボン＋黒〜濃紺プリーツスカート。（※シャツに胸ポケットは付けない）",
-    "image": "assets/images/characters/mariko.svg",
+    "image": "assets/images/characters/mariko-body.jpg", "face": "assets/images/characters/mariko-face.jpg",
     "audio": ""
   },
   {
@@ -33,7 +33,7 @@ window.MARICOLOR_DATA = {
     "description": "とても優しくておっとりした性格の女の子。カニの門がある大豪邸に住むお金持ちのお嬢様。照れると思わず「しずかに！」と決め台詞が出てしまう。",
     "callingNotes": "真理子 →「マリちゃん」、椎華 →「しいかちゃん」、うると →「うるとくん」",
     "designNotes": "こげ茶のふんわり内巻きボブ、ピンク系の丸い瞳、左側にカニの髪留め。白襟のピンク長袖トップス（胸に「KANI」ロゴ）＋ピンクチェックのプリーツスカート。",
-    "image": "assets/images/characters/shizuka.svg",
+    "image": "assets/images/characters/shizuka-body.jpg", "face": "assets/images/characters/shizuka-face.jpg",
     "audio": ""
   },
   {
@@ -51,7 +51,7 @@ window.MARICOLOR_DATA = {
     "description": "天真爛漫で元気いっぱい、動物が大好きなムードメーカー！自分がいちばん声が大きいのに、ついみんなに向かって「やかましい！」と言ってしまう。運動が得意。",
     "callingNotes": "真理子 →「マリちゃん」、静香 →「カニちゃん」、うると →「サイ」、シャラップ →「エビくん」",
     "designNotes": "茶色の耳かけショートボブ、琥珀〜黄茶色の丸い瞳。黄色の無地長袖トップス＋胸当てに鹿マークがあるデニムのオーバーオール短パン。",
-    "image": "assets/images/characters/shiika.svg",
+    "image": "assets/images/characters/shiika-body.jpg", "face": "assets/images/characters/shiika-face.jpg",
     "audio": ""
   },
   {
@@ -69,7 +69,7 @@ window.MARICOLOR_DATA = {
     "description": "知的でフラッシュ暗算や計算が得意だけど、運動はちょっと苦手な男の子。甘いもの好き。普段は無表情で淡々としているけれど、限界まで我慢すると「うるさい！」と爆発する。",
     "callingNotes": "真理子 →「まりこ」",
     "designNotes": "黒〜薄黒のくるくる天然パーマ、細い丸メガネ、黄みがかった緑の瞳。薄グレーのパーカーに黒いサイのシルエット＋黒っぽいカーゴパンツ。",
-    "image": "assets/images/characters/uruto.svg",
+    "image": "assets/images/characters/uruto-body.jpg", "face": "assets/images/characters/uruto-face.jpg",
     "audio": ""
   },
   {
@@ -87,7 +87,7 @@ window.MARICOLOR_DATA = {
     "description": "サボり魔でよく寝ている映画好きの男の子。普段はクールで余裕があり、ちょっとだるそうに「シャラップだ」と軽口を叩くけれど、いざという時はみんなを助ける影のリーダー。",
     "callingNotes": "真理子 →「まりこ」",
     "designNotes": "明るい金髪のふわっとしたショート、鮮やかな青い瞳。白い縁取りの紺ブレザー（左胸にエビのピンバッジ）＋ゆるめの赤ネクタイ＋紺ハーフパンツ。（※キャラカラーは水色を優先）",
-    "image": "assets/images/characters/sharap.svg",
+    "image": "assets/images/characters/sharap-body.jpg", "face": "assets/images/characters/sharap-face.jpg",
     "audio": ""
   }
 ],
@@ -126,7 +126,7 @@ window.MARICOLOR_DATA = {
     "description": "毎日17:00にYouTube、18:00にTikTokで公開中！5人それぞれの決め台詞が炸裂するテンポ抜群のショートコメディ。",
     "status": "配信中",
     "linkText": "YouTubeで見る",
-    "linkUrl": "https://www.youtube.com/",
+    "linkUrl": "https://youtube.com/@mari5color",
     "accent": "#FF5E7E"
   },
   {
@@ -137,7 +137,7 @@ window.MARICOLOR_DATA = {
     "description": "静香の「しずかにレベル」、椎華の「やかましいレベル」、うるとの「うるさいレベル」など、限界突破リアクションが見どころの人気シリーズ！",
     "status": "配信中",
     "linkText": "ショート一覧へ",
-    "linkUrl": "https://www.youtube.com/",
+    "linkUrl": "https://youtube.com/@mari5color",
     "accent": "#F59E0B"
   },
   {

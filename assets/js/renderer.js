@@ -44,9 +44,9 @@
   if (heroCastEl) {
     const chars = await loadJson('characters.json', 'characters');
     heroCastEl.innerHTML = chars.map(c => `
-      <a href="${ROOT}characters/index.html#${c.id}" class="hero-cast-item" title="${c.name}">
-        <img src="${ROOT}${c.image}" alt="${c.name}" style="border-color:${c.color};background:${c.softColor};">
-        <span class="hero-cast-name" style="color:${c.color};">${c.shortName}</span>
+      <a href="${ROOT}characters/index.html#${c.id}" class="hero-cast-item" style="--c:${c.color};">
+        <img src="${ROOT}${c.face}" alt="${c.name}">
+        <span class="hero-cast-name">${c.shortName}</span>
       </a>
     `).join('');
   }
@@ -65,7 +65,7 @@
       });
 
       charSpotlightEl.innerHTML = `
-        <div class="char-spotlight-card anim-pop" style="border-color:var(--border-ink);">
+        <div class="char-spotlight-card" style="--c:${char.color};">
           <div class="char-visual-frame" style="background:${char.softColor};">
             <img src="${ROOT}${char.image}" alt="${char.name}">
           </div>
@@ -96,7 +96,7 @@
 
             <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
               <button type="button" class="comic-btn" id="btn-shout-catchphrase" style="background:${char.color};color:#FFFFFF;">
-                💬 決め台詞リアクション！
+                決め台詞を言わせる
               </button>
               <a href="${ROOT}characters/index.html#${char.id}" class="comic-btn comic-btn--white">
                 詳しく見る →
@@ -143,7 +143,7 @@
   if (charFullListEl) {
     const chars = await loadJson('characters.json', 'characters');
     charFullListEl.innerHTML = chars.map(char => `
-      <article id="${char.id}" class="char-spotlight-card" style="margin-bottom:28px;">
+      <article id="${char.id}" class="char-spotlight-card" style="margin-bottom:28px;--c:${char.color};">
         <div class="char-visual-frame" style="background:${char.softColor};">
           <img src="${ROOT}${char.image}" alt="${char.name}">
         </div>
