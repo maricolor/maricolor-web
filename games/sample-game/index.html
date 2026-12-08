@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>決め台詞リアクション・タップ！｜MARICOLOR ミニゲーム</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&family=Zen+Maru+Gothic:wght@900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/common.css">
+  <style>
+    body {
+      background: var(--bg-cream);
+      background-image: radial-gradient(#FDE68A 2px, transparent 2px);
+      background-size: 24px 24px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .game-wrap {
+      width: 100%;
+      max-width: 520px;
+      background: #FFFFFF;
+      border: 3px solid var(--border-ink);
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+      padding: 24px;
+      text-align: center;
+    }
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-family: var(--font-display);
+      font-weight: 900;
+    }
+    .stage-box {
+      border: 3px solid var(--border-ink);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-main);
+    }
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .choice-btn {
+      padding: 14px 10px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 0.95rem;
+      border: 3px solid var(--border-ink);
+      border-radius: 14px;
+      background: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+    .choice-btn:active {
+      transform: translate(2px, 2px);
+    }
+  </style>
+</head>
+<body>
+  <div class="game-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <a href="../../contents/index.html" style="font-size:0.85rem;font-weight:800;">← コンテンツへ戻る</a>
+      <span class="badge">MINI GAME</span>
+    </div>
+    <h1 style="font-family:var(--font-display);font-size:1.45rem;margin:0 0 12px;">決め台詞リアクション・タップ！</h1>
+
+    <div class="hud">
+      <span>スコア：<strong id="score-val" style="font-size:1.3rem;color:var(--brand-pink);">0</strong></span>
+      <span>残り時間：<strong id="time-val" style="font-size:1.3rem;">20</strong>秒</span>
+    </div>
+
+    <div class="stage-box" id="game-stage">
+      <p style="margin:0 0 16px;font-weight:700;">表示されたキャラクターの<br><strong>正しい決め台詞</strong>を素早くタップしよう！</p>
+      <button type="button" class="comic-btn comic-btn--pink" id="start-btn">スタート！</button>
+    </div>
+
+    <div class="choice-grid" id="choice-grid"></div>
+  </div>
+
+  <script>
+    const CAST = [
+      { name: '小田 真理子', line: 'おだまり！', color: '#FF4757', soft: '#FFE4E8' },
+      { name: '蟹屋敷 静香', line: 'しずかに！', color: '#FF6B9D', soft: '#FFE8F1' },
+      { name: '矢鎌 椎華', line: 'やかましい！', color: '#F59E0B', soft: '#FEF3C7' },
+      { name: '砕之目 漆斗', line: 'うるさい！', color: '#10B981', soft: '#D1FAE5' },
+      { name: '海老沢 シャラップ', line: 'シャラップだ', color: '#0EA5E9', soft: '#E0F2FE' }
+    ];
+
+    let score = 0;
+    let timeLeft = 20;
+    let current = null;
+    let timer = null;
+
+    const stage = document.getElementById('game-stage');
+    const grid = document.getElementById('choice-grid');
+    const scoreEl = document.getElementById('score-val');
+    const timeEl = document.getElementById('time-val');
+
+    function nextTurn() {
+      current = CAST[Math.floor(Math.random() * CAST.length)];
+      stage.style.background = current.soft;
+      stage.innerHTML = `
+        <span class="badge" style="background:${current.color};color:#FFFFFF;margin-bottom:8px;">このキャラの決め台詞は？</span>
+        <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:900;">${current.name}</div>
+      `;
+    }
+
+    function renderButtons(disabled = false) {
+      grid.innerHTML = CAST.map(c => `
+        <button type="button" class="choice-btn" data-line="${c.line}" ${disabled ? 'disabled' : ''}>
+          「${c.line}」
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!current) return;
+          if (btn.dataset.line === current.line) {
+            score += 100;
+            scoreEl.textContent = score;
+            nextTurn();
+          } else {
+            score = Math.max(0, score - 50);
+            scoreEl.textContent = score;
+            stage.classList.remove('anim-shout');
+            void stage.offsetWidth;
+            stage.classList.add('anim-shout');
+          }
+        });
+      });
+    }
+
+    function startGame() {
+      score = 0;
+      timeLeft = 20;
+      scoreEl.textContent = '0';
+      timeEl.textContent = '20';
+      renderButtons(false);
+      nextTurn();
+
+      clearInterval(timer);
+      timer = setInterval(() => {
+        timeLeft -= 1;
+        timeEl.textContent = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          current = null;
+          stage.style.background = '#FFFFFF';
+          stage.innerHTML = `
+            <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:900;margin-bottom:8px;">タイムアップ！</div>
+            <div style="font-size:1.1rem;margin-bottom:16px;">最終スコア：<strong>${score}点</strong></div>
+            <button type="button" class="comic-btn comic-btn--pink" id="retry-btn">もう一回あそぶ</button>
+          `;
+          renderButtons(true);
+          document.getElementById('retry-btn').addEventListener('click', startGame);
+        }
+      }, 1000);
+    }
+
+    document.getElementById('start-btn').addEventListener('click', startGame);
+  </script>
+</body>
+</html>

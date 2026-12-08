@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja" data-root="../../" data-page="dev-sandbox">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>テスト環境 (Sandbox)｜MARICOLOR DEV</title>
+  <meta name="description" content="5人の個性が弾けるオリジナルキャラクターIP『マリコロール（MARICOLOR）』公式サイト">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/common.css">
+  <link rel="stylesheet" href="../../assets/css/dev.css">
+</head>
+<body class="dev-site">
+  <header id="dev-header"></header>
+  <main class="container dev-section">
+    <h1 style="font-family:var(--font-display);margin:0 0 8px;">テスト環境・レスポンシブ検証 (Sandbox)</h1>
+    <p style="color:var(--dev-muted);margin:0 0 18px;">一般公開サイトの各ページや、開発中のWebミニゲームをPC幅・スマホ幅（375px）で切り替えて確認できます。</p>
+
+    <div class="sandbox-toolbar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <label for="sandbox-page-select" style="font-size:0.88rem;font-weight:700;">検証対象ページ：</label>
+        <select id="sandbox-page-select" class="dev-btn" style="padding:8px 12px;">
+          <option value="index.html">一般サイト：トップページ (/index.html)</option>
+          <option value="characters/index.html">一般サイト：キャラクター紹介 (/characters/)</option>
+          <option value="contents/index.html">一般サイト：コンテンツ一覧 (/contents/)</option>
+          <option value="news/index.html">一般サイト：お知らせ (/news/)</option>
+          <option value="guideline/index.html">一般サイト：ガイドライン (/guideline/)</option>
+          <option value="games/sample-game/index.html">開発中ゲーム：決め台詞リアクション・タップ！</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="dev-btn is-active" id="btn-view-desktop">🖥 PC表示 (100%)</button>
+        <button type="button" class="dev-btn" id="btn-view-mobile">📱 スマホ表示 (375px)</button>
+      </div>
+    </div>
+
+    <div class="sandbox-viewport">
+      <iframe id="sandbox-iframe" class="sandbox-iframe" src="../../index.html" title="プレビュー画面"></iframe>
+    </div>
+  </main>
+  <script src="../../assets/data/site-data.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/dev-portal.js"></script>
+</body>
+</html>

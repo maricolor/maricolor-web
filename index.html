@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja" data-root="./" data-page="home">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>マリコロール（MARICOLOR）公式サイト</title>
+  <meta name="description" content="5人の個性が弾けるオリジナルキャラクターIP『マリコロール（MARICOLOR）』公式サイト">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/variables.css">
+  <link rel="stylesheet" href="./assets/css/common.css">
+  <link rel="stylesheet" href="./assets/css/public.css">
+</head>
+<body class="public-site">
+  <header id="site-header"></header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-tag">✨ ORIGINAL CHARACTER IP</span>
+          <h1 class="hero-title">
+            5人の個性が<br>
+            <span class="highlight">大爆発！</span><br>
+            マリコロール公式HP
+          </h1>
+          <p class="hero-desc">
+            お嬢様、おっとり、元気いっぱい、クール、サボり魔！？<br>
+            個性豊かな5人の掛け合いショート動画やイラスト、ゲームが楽しめる『マリコロール（MARICOLOR）』の公式サイトです。
+          </p>
+          <div class="hero-actions">
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="comic-btn comic-btn--pink">
+              ▶ YouTubeを見る
+            </a>
+            <a href="./characters/index.html" class="comic-btn">
+              ★ 5人のキャラ紹介
+            </a>
+          </div>
+        </div>
+        <div class="hero-stage">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <span class="badge">MARICOLOR CAST</span>
+            <span style="font-size:0.82rem;font-weight:800;color:var(--ink-muted);">タップで詳細へ！</span>
+          </div>
+          <div class="hero-cast-strip" id="hero-cast-strip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- News Pickup -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-en">NEWS</span>
+          <h2 class="section-title">最新のお知らせ</h2>
+        </div>
+        <div class="news-list" id="news-list-container" data-limit="3"></div>
+        <div style="text-align:center;margin-top:24px;">
+          <a href="./news/index.html" class="comic-btn comic-btn--white">お知らせ一覧を見る →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Characters Spotlight -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-en">CHARACTERS</span>
+          <h2 class="section-title">5人のキャラクター紹介</h2>
+        </div>
+        <div class="char-tabs" id="char-tabs"></div>
+        <div id="char-spotlight"></div>
+      </div>
+    </section>
+
+    <!-- Contents Pickup -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-en">CONTENTS</span>
+          <h2 class="section-title">動画・ゲーム・グッズ展開</h2>
+        </div>
+        <div class="cards-grid" id="contents-grid-container" data-limit="4"></div>
+        <div style="text-align:center;margin-top:28px;">
+          <a href="./contents/index.html" class="comic-btn">すべてのコンテンツを見る →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official SNS -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-en">OFFICIAL SNS</span>
+          <h2 class="section-title">公式SNS・ハッシュタグ</h2>
+        </div>
+        <div class="sns-grid">
+          <div class="comic-card sns-card">
+            <span class="badge" style="background:#FF0033;color:#FFFFFF;">YouTube</span>
+            <h3 style="font-family:var(--font-display);margin:4px 0;">マリコロール公式チャンネル</h3>
+            <p style="font-size:0.88rem;color:var(--ink-muted);margin:0;">ショート動画や総集編を配信中！</p>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="comic-btn comic-btn--pink" style="width:100%;">チャンネル登録</a>
+          </div>
+          <div class="comic-card sns-card">
+            <span class="badge" style="background:#111111;color:#FFFFFF;">TikTok</span>
+            <h3 style="font-family:var(--font-display);margin:4px 0;">マリコロール公式TikTok</h3>
+            <p style="font-size:0.88rem;color:var(--ink-muted);margin:0;">毎日18:00にショート動画を投稿中！</p>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="comic-btn comic-btn--blue" style="width:100%;">フォローする</a>
+          </div>
+          <div class="comic-card sns-card">
+            <span class="badge" style="background:#1D9BF0;color:#FFFFFF;">X (Twitter)</span>
+            <h3 style="font-family:var(--font-display);margin:4px 0;">@MARICO_LOR</h3>
+            <p style="font-size:0.88rem;color:var(--ink-muted);margin:0;">イラスト・最新情報・交換日記を更新中！</p>
+            <a href="https://x.com/MARICO_LOR" target="_blank" rel="noopener noreferrer" class="comic-btn" style="width:100%;">Xを開く</a>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:24px;">
+          <button type="button" class="comic-btn comic-btn--white" id="copy-hashtag-btn">
+            📋 ファンアート・感想タグ「#MARICOLOR」をコピー
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="./assets/data/site-data.js"></script>
+  <script src="./assets/js/components.js"></script>
+  <script src="./assets/js/renderer.js"></script>
+</body>
+</html>

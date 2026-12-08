@@ -1,0 +1,57 @@
+[
+  {
+    "id": "cnt-video-1",
+    "category": "動画",
+    "badge": "YouTube / TikTok",
+    "title": "ショート動画シリーズ「5人のドタバタ日常劇」",
+    "description": "毎日17:00にYouTube、18:00にTikTokで公開中！5人それぞれの決め台詞が炸裂するテンポ抜群のショートコメディ。",
+    "status": "配信中",
+    "linkText": "YouTubeで見る",
+    "linkUrl": "https://www.youtube.com/",
+    "accent": "#FF5E7E"
+  },
+  {
+    "id": "cnt-video-2",
+    "category": "動画",
+    "badge": "人気シリーズ",
+    "title": "人気企画「おだまりレベル」シリーズ",
+    "description": "静香の「しずかにレベル」、椎華の「やかましいレベル」、うるとの「うるさいレベル」など、限界突破リアクションが見どころの人気シリーズ！",
+    "status": "配信中",
+    "linkText": "ショート一覧へ",
+    "linkUrl": "https://www.youtube.com/",
+    "accent": "#F59E0B"
+  },
+  {
+    "id": "cnt-game-1",
+    "category": "ゲーム",
+    "badge": "ブラウザゲーム",
+    "title": "ミニゲーム第1弾「決め台詞リアクション・タップ！」",
+    "description": "スマホでもPCでもすぐ遊べるブラウザミニゲーム！画面に現れるキャラクターに合わせて決め台詞ボタンをタップしよう。",
+    "status": "プレイ可能",
+    "linkText": "今すぐ遊ぶ",
+    "linkUrl": "games/sample-game/index.html",
+    "accent": "#38BDF8"
+  },
+  {
+    "id": "cnt-stamp-1",
+    "category": "LINEスタンプ・グッズ",
+    "badge": "企画進行中",
+    "title": "マリコロール公式LINEスタンプ 第1弾",
+    "description": "「おだまり！」「しずかに！」「やかましい！」「うるさい！」「シャラップだ」など、普段のトークで使いやすいリアクションスタンプを準備中！",
+    "status": "制作中",
+    "linkText": "続報をお楽しみに",
+    "linkUrl": "",
+    "accent": "#10B981"
+  },
+  {
+    "id": "cnt-diary-1",
+    "category": "交換日記",
+    "badge": "スペシャル企画",
+    "title": "マリコロール交換日記",
+    "description": "5人のメンバーたちが日々の出来事や裏話を綴る交換日記企画。X（@MARICO_LOR）や公式サイトで順次公開予定！",
+    "status": "公開準備中",
+    "linkText": "公式Xをチェック",
+    "linkUrl": "https://x.com/MARICO_LOR",
+    "accent": "#FF6B9D"
+  }
+]

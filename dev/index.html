@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja" data-root="../" data-page="dev-home">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>制作ダッシュボード｜MARICOLOR DEV</title>
+  <meta name="description" content="5人の個性が弾けるオリジナルキャラクターIP『マリコロール（MARICOLOR）』公式サイト">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/common.css">
+  <link rel="stylesheet" href="../assets/css/dev.css">
+</head>
+<body class="dev-site">
+  <header id="dev-header"></header>
+  <main class="container dev-section">
+    <div class="dev-security-notice">
+      <strong>運用ルール注意：</strong> この制作ポータルはGitHub Pages（Publicリポジトリ）で配信されています。未公開台本・PSD/CLIP原盤・パスワード等の機密資料は非公開リポジトリ（<code>maricolor-internal</code>）またはアクセス制限付きドライブで管理し、ここには配置しないでください。
+    </div>
+
+    <h1 style="font-family:var(--font-display);margin:0 0 18px;">制作メンバー向けダッシュボード</h1>
+
+    <div class="dev-grid" id="dev-stats-summary" style="margin-bottom:28px;"></div>
+
+    <div class="dev-grid">
+      <div class="dev-card">
+        <h3>📅 現行ショート投稿ルーティン</h3>
+        <ul style="padding-left:20px;color:var(--dev-muted);font-size:0.9rem;margin:10px 0 0;">
+          <li><strong>YouTubeショート：</strong> 17:00 公開</li>
+          <li><strong>TikTok：</strong> 18:00 公開</li>
+          <li><strong>必須ハッシュタグ：</strong> <code>#MARICOLOR</code></li>
+          <li><strong>サイクル構成：</strong> 5話ごとに1人フォーカス（5話目に「おだまりレベル」系）</li>
+          <li><strong>修正回数上限：</strong> 素材・動画の修正は各2回まで</li>
+        </ul>
+      </div>
+
+      <div class="dev-card">
+        <h3>🗂 ポータル内クイックメニュー</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+          <a href="./specs/index.html" class="dev-btn">🎨 キャラクターカラー＆作画・台本チェック仕様</a>
+          <a href="./projects/index.html" class="dev-btn">📊 プロジェクト一覧・制作進捗ボード</a>
+          <a href="./sandbox/index.html" class="dev-btn">🧪 公開前プレビュー＆ゲームテスト環境</a>
+        </div>
+      </div>
+
+      <div class="dev-card">
+        <h3>📁 コンテンツ追加手順（JSON編集）</h3>
+        <p style="font-size:0.88rem;color:var(--dev-muted);margin:10px 0 0;">
+          お知らせ・キャラ画像・コンテンツカードの追加は <code>assets/data/</code> 内のJSONファイル（および <code>site-data.js</code>）に追記するだけで一般公開サイトへ自動反映されます。
+        </p>
+      </div>
+    </div>
+  </main>
+  <script src="../assets/data/site-data.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/dev-portal.js"></script>
+</body>
+</html>

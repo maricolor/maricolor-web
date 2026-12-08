@@ -1,0 +1,47 @@
+[
+  {
+    "id": "prj-01",
+    "title": "ショート動画シリーズ（12月クール）",
+    "category": "動画制作",
+    "status": "進行中",
+    "statusClass": "status-active",
+    "progress": 75,
+    "summary": "YouTube 17:00 / TikTok 18:00 投稿ルーティン運用中。5話サイクルで各キャラのフォーカス回＆おだまりレベル回を展開。"
+  },
+  {
+    "id": "prj-02",
+    "title": "公式Webサイト＆制作ポータル構築",
+    "category": "Web開発",
+    "status": "公開済み",
+    "statusClass": "status-done",
+    "progress": 100,
+    "summary": "GitHub Pages（Public）にて一般サイト（/）と制作ポータル（/dev/）を構築。JSON分離設計により今後のコンテンツ追加に対応。"
+  },
+  {
+    "id": "prj-03",
+    "title": "ブラウザミニゲーム第1弾",
+    "category": "ゲーム開発",
+    "status": "進行中",
+    "statusClass": "status-active",
+    "progress": 60,
+    "summary": "games/sample-game/ にてプロトタイプ実装済み。サンドボックス環境でスマホ操作性とスコアバランスを検証中。"
+  },
+  {
+    "id": "prj-04",
+    "title": "公式LINEスタンプ 第1弾",
+    "category": "グッズ・IP展開",
+    "status": "準備中",
+    "statusClass": "status-plan",
+    "progress": 25,
+    "summary": "ちびキャラ素材をベースにした日常リアクションスタンプ構成案を作成中。"
+  },
+  {
+    "id": "prj-05",
+    "title": "総集編（横長16:9動画）第1弾",
+    "category": "動画制作",
+    "status": "準備中",
+    "statusClass": "status-plan",
+    "progress": 20,
+    "summary": "公開済みショート動画をまとめたイッキ見総集編の構成・サムネイル設計。"
+  }
+]

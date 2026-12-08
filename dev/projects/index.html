@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja" data-root="../../" data-page="dev-projects">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>プロジェクト・制作進捗｜MARICOLOR DEV</title>
+  <meta name="description" content="5人の個性が弾けるオリジナルキャラクターIP『マリコロール（MARICOLOR）』公式サイト">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/common.css">
+  <link rel="stylesheet" href="../../assets/css/dev.css">
+</head>
+<body class="dev-site">
+  <header id="dev-header"></header>
+  <main class="container dev-section">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;">
+      <div>
+        <h1 style="font-family:var(--font-display);margin:0;">プロジェクト一覧・制作進捗</h1>
+        <p style="color:var(--dev-muted);margin:4px 0 0;font-size:0.9rem;"><code>assets/data/dev-projects.json</code> を編集して進捗を更新できます。</p>
+      </div>
+      <div id="dev-project-filters" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+    </div>
+    <div class="dev-grid" id="dev-projects-list"></div>
+  </main>
+  <script src="../../assets/data/site-data.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/dev-portal.js"></script>
+</body>
+</html>

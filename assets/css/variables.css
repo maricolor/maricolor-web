@@ -1,0 +1,51 @@
+:root {
+  /* Base Palette - Pop & Dynamic Comic */
+  --bg-main: #FFFDF9;
+  --bg-cream: #FFF4E0;
+  --bg-card: #FFFFFF;
+  --ink-dark: #1E1B2E;
+  --ink-muted: #5A5570;
+  --border-ink: #1E1B2E;
+
+  /* Brand Key Colors */
+  --brand-pink: #FF5E7E;
+  --brand-blue: #38BDF8;
+  --brand-yellow: #FACC15;
+  --brand-purple: #A855F7;
+
+  /* 5 Characters Official Colors */
+  --char-mariko: #FF4757;
+  --char-mariko-soft: #FFE4E8;
+  --char-shizuka: #FF6B9D;
+  --char-shizuka-soft: #FFE8F1;
+  --char-shiika: #F59E0B;
+  --char-shiika-soft: #FEF3C7;
+  --char-uruto: #10B981;
+  --char-uruto-soft: #D1FAE5;
+  --char-sharap: #0EA5E9;
+  --char-sharap-soft: #E0F2FE;
+
+  /* Comic Hard Shadows & Borders */
+  --border-width: 3px;
+  --shadow-sm: 3px 3px 0px var(--border-ink);
+  --shadow-md: 5px 5px 0px var(--border-ink);
+  --shadow-lg: 8px 8px 0px var(--border-ink);
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  /* Typography */
+  --font-display: 'Zen Maru Gothic', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif;
+  --font-body: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+
+  /* Dev Portal Palette */
+  --dev-bg: #0F172A;
+  --dev-surface: #1E293B;
+  --dev-surface-2: #334155;
+  --dev-border: #475569;
+  --dev-text: #F8FAFC;
+  --dev-muted: #94A3B8;
+}
