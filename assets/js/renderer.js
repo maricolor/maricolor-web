@@ -61,13 +61,14 @@
       charTabsEl.querySelectorAll('.char-tab-btn').forEach(btn => {
         const active = btn.dataset.id === char.id;
         btn.classList.toggle('is-active', active);
+        btn.setAttribute("aria-pressed", String(active));
         btn.style.background = active ? char.softColor : '#FFFFFF';
       });
 
       charSpotlightEl.innerHTML = `
         <div class="char-spotlight-card" style="--c:${char.color};">
           <div class="char-visual-frame" style="background:${char.softColor};">
-            <img src="${ROOT}${char.image}" alt="${char.name}">
+            <img src="${ROOT}${char.image}" alt="${char.name}" loading="lazy" decoding="async">
           </div>
           <div>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px;">
@@ -88,15 +89,11 @@
                 <span class="char-meta-label">話し方・口調</span>
                 <span class="char-meta-value">${char.tone}</span>
               </div>
-              <div class="char-meta-item">
-                <span class="char-meta-label">決め台詞</span>
-                <span class="char-meta-value">「${char.catchphrase}」</span>
-              </div>
             </div>
 
             <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
               <button type="button" class="comic-btn" id="btn-shout-catchphrase" style="background:${char.color};color:#FFFFFF;">
-                決め台詞を言わせる
+                ${char.audio ? "決め台詞を聞く" : "決め台詞を表示"}
               </button>
               <a href="${ROOT}characters/index.html#${char.id}" class="comic-btn comic-btn--white">
                 詳しく見る →
@@ -145,7 +142,7 @@
     charFullListEl.innerHTML = chars.map(char => `
       <article id="${char.id}" class="char-spotlight-card" style="margin-bottom:28px;--c:${char.color};">
         <div class="char-visual-frame" style="background:${char.softColor};">
-          <img src="${ROOT}${char.image}" alt="${char.name}">
+          <img src="${ROOT}${char.image}" alt="${char.name}" loading="lazy" decoding="async">
         </div>
         <div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
@@ -185,11 +182,11 @@
       if (limit > 0) filtered = filtered.slice(0, limit);
 
       newsListEl.innerHTML = filtered.map(item => `
-        <div class="comic-card news-item" data-news-id="${item.id}">
+        <button type="button" class="comic-card news-item" data-news-id="${item.id}">
           <span class="news-date">${item.date}</span>
           <span class="badge">${item.category}</span>
-          <h3 class="news-title">${item.title}</h3>
-        </div>
+          <span class="news-title">${item.title}</span>
+        </button>
       `).join('');
 
       newsListEl.querySelectorAll('.news-item').forEach(el => {
