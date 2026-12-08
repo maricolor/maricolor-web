@@ -5,7 +5,7 @@
 
   async function loadJson(fileName, fallbackKey) {
     try {
-      const res = await fetch(`${ROOT}assets/data/${fileName}`);
+      const res = await fetch(`${ROOT}assets/data/${fileName}?v=2`);
       if (!res.ok) throw new Error('HTTP error');
       return await res.json();
     } catch (e) {
