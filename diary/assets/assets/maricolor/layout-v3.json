@@ -1,0 +1,251 @@
+{
+  "paperLayoutVersion": 3,
+  "sourceWidth": 1347,
+  "sourceHeight": 1168,
+  "splitX": 673.5,
+  "asset": "assets/maricolor/diary-paper-v3.png",
+  "sourceSha256": "60bf7eff9f13062dd6053f6dbfa91a987111f6632700efccca4f85ca77e274a3",
+  "targetAspect": [
+    748,
+    649
+  ],
+  "slots": [
+    {
+      "id": "today",
+      "x": 320,
+      "y": 76,
+      "width": 155,
+      "height": 30,
+      "fontSize": 26,
+      "lineTops": [
+        76
+      ],
+      "sample": "あなた"
+    },
+    {
+      "id": "date_month",
+      "x": 261,
+      "y": 152,
+      "width": 40,
+      "height": 31,
+      "fontSize": 27,
+      "lineTops": [
+        152
+      ],
+      "sample": "10"
+    },
+    {
+      "id": "date_day",
+      "x": 337,
+      "y": 152,
+      "width": 40,
+      "height": 31,
+      "fontSize": 27,
+      "lineTops": [
+        152
+      ],
+      "sample": "21"
+    },
+    {
+      "id": "diary",
+      "x": 82,
+      "y": 441,
+      "width": 455,
+      "height": 267,
+      "fontSize": 28,
+      "lineTops": [
+        441,
+        488,
+        535,
+        582,
+        629,
+        675
+      ],
+      "sample": "今日は公園へ行ったよ。\n帰りに文房具屋さんで\n星のシールを見つけた！\n小さなノートも買った。\nあとから思い出したけど、\n帰りには虹も見えたよ。"
+    },
+    {
+      "id": "good",
+      "x": 113,
+      "y": 900,
+      "width": 220,
+      "height": 127,
+      "fontSize": 26,
+      "lineTops": [
+        900,
+        948,
+        996
+      ],
+      "sample": "シールを買えた！\n虹も見えた。\nいい一日だった。"
+    },
+    {
+      "id": "bad",
+      "x": 436,
+      "y": 900,
+      "width": 218,
+      "height": 127,
+      "fontSize": 26,
+      "lineTops": [
+        900,
+        948,
+        996
+      ],
+      "sample": "傘を忘れた…。\nでも雨はすぐ\nやんでよかった。"
+    },
+    {
+      "id": "question",
+      "x": 890,
+      "y": 222,
+      "width": 340,
+      "height": 60,
+      "fontSize": 28,
+      "lineTops": [
+        222
+      ],
+      "sample": "好きな文房具はなに？"
+    },
+    {
+      "id": "answer_user",
+      "x": 920,
+      "y": 400,
+      "width": 125,
+      "height": 68,
+      "fontSize": 26,
+      "lineTops": [
+        400,
+        438
+      ],
+      "sample": "星の\nシール！"
+    },
+    {
+      "id": "author_user",
+      "x": 895,
+      "y": 505,
+      "width": 140,
+      "height": 26,
+      "fontSize": 22,
+      "lineTops": [
+        505
+      ],
+      "sample": "あなた"
+    },
+    {
+      "id": "answer_mariko",
+      "x": 1140,
+      "y": 400,
+      "width": 130,
+      "height": 68,
+      "fontSize": 26,
+      "lineTops": [
+        400,
+        438
+      ],
+      "sample": "細い\nペンかな。"
+    },
+    {
+      "id": "author_mariko",
+      "x": 1120,
+      "y": 505,
+      "width": 145,
+      "height": 26,
+      "fontSize": 22,
+      "lineTops": [
+        505
+      ],
+      "sample": "真理子"
+    },
+    {
+      "id": "best_topic",
+      "x": 900,
+      "y": 665,
+      "width": 320,
+      "height": 35,
+      "fontSize": 28,
+      "lineTops": [
+        665
+      ],
+      "sample": "好きなおやつ"
+    },
+    {
+      "id": "best1",
+      "x": 938,
+      "y": 733,
+      "width": 270,
+      "height": 35,
+      "fontSize": 28,
+      "lineTops": [
+        733
+      ],
+      "sample": "プリン"
+    },
+    {
+      "id": "best2",
+      "x": 938,
+      "y": 801,
+      "width": 270,
+      "height": 35,
+      "fontSize": 28,
+      "lineTops": [
+        801
+      ],
+      "sample": "クッキー"
+    },
+    {
+      "id": "best3",
+      "x": 964,
+      "y": 869,
+      "width": 245,
+      "height": 35,
+      "fontSize": 28,
+      "lineTops": [
+        869
+      ],
+      "sample": "チョコ"
+    },
+    {
+      "id": "tomorrow",
+      "x": 1081,
+      "y": 1070,
+      "width": 157,
+      "height": 32,
+      "fontSize": 26,
+      "lineTops": [
+        1070
+      ],
+      "sample": "真理子"
+    }
+  ],
+  "mood": {
+    "id": "mood",
+    "rect": [
+      169,
+      247,
+      259,
+      48
+    ],
+    "centers": [
+      [
+        193,
+        270
+      ],
+      [
+        244,
+        270
+      ],
+      [
+        294,
+        270
+      ],
+      [
+        345,
+        270
+      ],
+      [
+        396,
+        270
+      ]
+    ],
+    "iconSize": 27,
+    "note": "既存5値を左から対応付け。印刷された空円内に選択を示す。"
+  },
+  "fontForProof": "Noto Sans CJK JP Regular (Yomogi未検証)"
+}

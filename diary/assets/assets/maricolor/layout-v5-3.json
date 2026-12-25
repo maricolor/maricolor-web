@@ -1,0 +1,270 @@
+{
+  "version": 5,
+  "participantCount": 3,
+  "asset": "assets/maricolor/diary-paper-v5-3.png",
+  "sourceWidth": 1346,
+  "sourceHeight": 1168,
+  "sourceSha256": "ca777eaae46cdf09ae57b37cb3bd8df82e3c91b17260e1a8b4bd130c74d202fa",
+  "slots": [
+    {
+      "id": "today",
+      "x": 318,
+      "y": 78,
+      "width": 161,
+      "height": 31,
+      "fontSize": 26,
+      "lines": 1,
+      "lineTops": [
+        78
+      ]
+    },
+    {
+      "id": "date_month",
+      "x": 259,
+      "y": 151,
+      "width": 39,
+      "height": 32,
+      "fontSize": 27,
+      "lines": 1,
+      "lineTops": [
+        151
+      ]
+    },
+    {
+      "id": "date_day",
+      "x": 339,
+      "y": 151,
+      "width": 38,
+      "height": 32,
+      "fontSize": 27,
+      "lines": 1,
+      "lineTops": [
+        151
+      ]
+    },
+    {
+      "id": "mood",
+      "x": 169,
+      "y": 245,
+      "width": 261,
+      "height": 48,
+      "fontSize": 27,
+      "lines": 1,
+      "lineTops": []
+    },
+    {
+      "id": "diary",
+      "x": 80,
+      "y": 438,
+      "width": 480,
+      "height": 273,
+      "fontSize": 28,
+      "lines": 6,
+      "lineTops": [
+        438,
+        485,
+        532,
+        579,
+        626,
+        673
+      ]
+    },
+    {
+      "id": "good",
+      "x": 108,
+      "y": 895,
+      "width": 230,
+      "height": 139,
+      "fontSize": 26,
+      "lines": 3,
+      "lineTops": [
+        895,
+        944,
+        993
+      ]
+    },
+    {
+      "id": "bad",
+      "x": 432,
+      "y": 895,
+      "width": 222,
+      "height": 139,
+      "fontSize": 26,
+      "lines": 3,
+      "lineTops": [
+        895,
+        944,
+        993
+      ]
+    },
+    {
+      "id": "question",
+      "x": 875,
+      "y": 222,
+      "width": 360,
+      "height": 38,
+      "fontSize": 28,
+      "lines": 1,
+      "lineTops": [
+        222
+      ]
+    },
+    {
+      "id": "answer_0",
+      "x": 875,
+      "y": 337,
+      "width": 360,
+      "height": 75,
+      "fontSize": 28,
+      "lines": 2,
+      "lineTops": [
+        337,
+        373
+      ]
+    },
+    {
+      "id": "author_0",
+      "x": 895,
+      "y": 423,
+      "width": 275,
+      "height": 25,
+      "fontSize": 21,
+      "lines": 1,
+      "lineTops": [
+        423
+      ]
+    },
+    {
+      "id": "answer_1",
+      "x": 875,
+      "y": 496,
+      "width": 360,
+      "height": 75,
+      "fontSize": 28,
+      "lines": 2,
+      "lineTops": [
+        496,
+        532
+      ]
+    },
+    {
+      "id": "author_1",
+      "x": 895,
+      "y": 585,
+      "width": 275,
+      "height": 25,
+      "fontSize": 21,
+      "lines": 1,
+      "lineTops": [
+        585
+      ]
+    },
+    {
+      "id": "answer_2",
+      "x": 875,
+      "y": 660,
+      "width": 360,
+      "height": 75,
+      "fontSize": 28,
+      "lines": 2,
+      "lineTops": [
+        660,
+        696
+      ]
+    },
+    {
+      "id": "author_2",
+      "x": 895,
+      "y": 748,
+      "width": 275,
+      "height": 25,
+      "fontSize": 21,
+      "lines": 1,
+      "lineTops": [
+        748
+      ]
+    },
+    {
+      "id": "best_topic",
+      "x": 919,
+      "y": 855,
+      "width": 304,
+      "height": 32,
+      "fontSize": 26,
+      "lines": 1,
+      "lineTops": [
+        855
+      ]
+    },
+    {
+      "id": "best1",
+      "x": 880,
+      "y": 889,
+      "width": 340,
+      "height": 35,
+      "fontSize": 26,
+      "lines": 1,
+      "lineTops": [
+        889
+      ]
+    },
+    {
+      "id": "best2",
+      "x": 880,
+      "y": 930,
+      "width": 340,
+      "height": 35,
+      "fontSize": 26,
+      "lines": 1,
+      "lineTops": [
+        930
+      ]
+    },
+    {
+      "id": "best3",
+      "x": 880,
+      "y": 972,
+      "width": 340,
+      "height": 35,
+      "fontSize": 26,
+      "lines": 1,
+      "lineTops": [
+        972
+      ]
+    },
+    {
+      "id": "tomorrow",
+      "x": 1035,
+      "y": 1060,
+      "width": 200,
+      "height": 31,
+      "fontSize": 25,
+      "lines": 1,
+      "lineTops": [
+        1060
+      ]
+    }
+  ],
+  "moodCenters": [
+    [
+      194,
+      269
+    ],
+    [
+      245,
+      269
+    ],
+    [
+      297,
+      269
+    ],
+    [
+      350,
+      269
+    ],
+    [
+      406,
+      269
+    ]
+  ]
+}

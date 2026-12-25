@@ -1,0 +1,339 @@
+{
+  "version": 23,
+  "participantCount": 5,
+  "sourceWidth": 1347,
+  "sourceHeight": 1168,
+  "asset": "assets/maricolor/diary-paper-v23-shiika-yellow-5.png",
+  "slots": [
+    {
+      "id": "today",
+      "x": 150,
+      "y": 147,
+      "width": 228,
+      "height": 32,
+      "fontSize": 28,
+      "lines": 1,
+      "lineTops": [
+        147
+      ]
+    },
+    {
+      "id": "date_month",
+      "x": 140,
+      "y": 211,
+      "width": 43,
+      "height": 32,
+      "fontSize": 28,
+      "lines": 1,
+      "lineTops": [
+        211
+      ]
+    },
+    {
+      "id": "date_day",
+      "x": 220,
+      "y": 211,
+      "width": 43,
+      "height": 32,
+      "fontSize": 28,
+      "lines": 1,
+      "lineTops": [
+        211
+      ]
+    },
+    {
+      "id": "mood",
+      "x": 60,
+      "y": 352,
+      "width": 353,
+      "height": 58,
+      "fontSize": 27,
+      "lines": 1,
+      "lineTops": []
+    },
+    {
+      "id": "diary",
+      "x": 75,
+      "y": 516,
+      "width": 558,
+      "height": 232,
+      "fontSize": 28,
+      "lines": 6,
+      "lineTops": [
+        516,
+        557,
+        597,
+        637,
+        677,
+        717
+      ]
+    },
+    {
+      "id": "good",
+      "x": 95,
+      "y": 979,
+      "width": 217,
+      "height": 108,
+      "fontSize": 28,
+      "lines": 3,
+      "lineTops": [
+        979,
+        1018,
+        1057
+      ]
+    },
+    {
+      "id": "bad",
+      "x": 440,
+      "y": 979,
+      "width": 187,
+      "height": 108,
+      "fontSize": 28,
+      "lines": 3,
+      "lineTops": [
+        979,
+        1018,
+        1057
+      ]
+    },
+    {
+      "id": "question",
+      "x": 835,
+      "y": 137,
+      "width": 430,
+      "height": 72,
+      "fontSize": 30,
+      "lines": 2,
+      "lineTops": [
+        137,
+        175
+      ]
+    },
+    {
+      "id": "answer_0",
+      "x": 900,
+      "y": 310,
+      "width": 150,
+      "height": 64,
+      "fontSize": 28,
+      "lines": 2,
+      "lineTops": [
+        310,
+        344
+      ]
+    },
+    {
+      "id": "author_0",
+      "x": 885,
+      "y": 405,
+      "width": 153,
+      "height": 29,
+      "fontSize": 24,
+      "lines": 1,
+      "lineTops": [
+        405
+      ]
+    },
+    {
+      "id": "answer_1",
+      "x": 1140,
+      "y": 310,
+      "width": 150,
+      "height": 64,
+      "fontSize": 28,
+      "lines": 2,
+      "lineTops": [
+        310,
+        344
+      ]
+    },
+    {
+      "id": "author_1",
+      "x": 1110,
+      "y": 405,
+      "width": 153,
+      "height": 29,
+      "fontSize": 24,
+      "lines": 1,
+      "lineTops": [
+        405
+      ]
+    },
+    {
+      "id": "answer_2",
+      "x": 900,
+      "y": 475,
+      "width": 150,
+      "height": 62,
+      "fontSize": 28,
+      "lines": 2,
+      "lineTops": [
+        475,
+        507
+      ]
+    },
+    {
+      "id": "author_2",
+      "x": 885,
+      "y": 569,
+      "width": 153,
+      "height": 29,
+      "fontSize": 24,
+      "lines": 1,
+      "lineTops": [
+        569
+      ]
+    },
+    {
+      "id": "answer_3",
+      "x": 1140,
+      "y": 475,
+      "width": 150,
+      "height": 62,
+      "fontSize": 28,
+      "lines": 2,
+      "lineTops": [
+        475,
+        507
+      ]
+    },
+    {
+      "id": "author_3",
+      "x": 1110,
+      "y": 569,
+      "width": 153,
+      "height": 29,
+      "fontSize": 24,
+      "lines": 1,
+      "lineTops": [
+        569
+      ]
+    },
+    {
+      "id": "answer_4",
+      "x": 1015,
+      "y": 635,
+      "width": 173,
+      "height": 62,
+      "fontSize": 28,
+      "lines": 2,
+      "lineTops": [
+        635,
+        667
+      ]
+    },
+    {
+      "id": "author_4",
+      "x": 973,
+      "y": 718,
+      "width": 190,
+      "height": 29,
+      "fontSize": 24,
+      "lines": 1,
+      "lineTops": [
+        718
+      ]
+    },
+    {
+      "id": "best_topic",
+      "x": 825,
+      "y": 831,
+      "width": 420,
+      "height": 36,
+      "fontSize": 30,
+      "lines": 1,
+      "lineTops": [
+        831
+      ]
+    },
+    {
+      "id": "best1",
+      "x": 890,
+      "y": 884,
+      "width": 380,
+      "height": 36,
+      "fontSize": 30,
+      "lines": 1,
+      "lineTops": [
+        884
+      ]
+    },
+    {
+      "id": "best2",
+      "x": 890,
+      "y": 927,
+      "width": 380,
+      "height": 36,
+      "fontSize": 30,
+      "lines": 1,
+      "lineTops": [
+        927
+      ]
+    },
+    {
+      "id": "best3",
+      "x": 890,
+      "y": 970,
+      "width": 380,
+      "height": 36,
+      "fontSize": 30,
+      "lines": 1,
+      "lineTops": [
+        970
+      ]
+    },
+    {
+      "id": "tomorrow",
+      "x": 1015,
+      "y": 1079,
+      "width": 228,
+      "height": 32,
+      "fontSize": 28,
+      "lines": 1,
+      "lineTops": [
+        1079
+      ]
+    }
+  ],
+  "moodCenters": [
+    [
+      92,
+      382
+    ],
+    [
+      166,
+      382
+    ],
+    [
+      237,
+      382
+    ],
+    [
+      310,
+      382
+    ],
+    [
+      381,
+      382
+    ]
+  ],
+  "todayPlate": [
+    140,
+    141,
+    248,
+    44
+  ],
+  "tomorrowPlate": [
+    1005,
+    1073,
+    248,
+    44
+  ],
+  "miniRect": [
+    1255,
+    1027,
+    80,
+    120
+  ],
+  "miniAsset": "assets/maricolor/shiika-tomorrow-mini-deer-yellow-v1.png"
+}

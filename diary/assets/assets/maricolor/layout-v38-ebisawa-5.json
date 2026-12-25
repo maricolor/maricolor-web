@@ -1,0 +1,341 @@
+{
+  "version": 38,
+  "participantCount": 5,
+  "sourceWidth": 1346,
+  "sourceHeight": 1169,
+  "asset": "assets/maricolor/diary-paper-v38-ebisawa-5.png",
+  "slots": [
+    {
+      "id": "today",
+      "x": 165,
+      "y": 22,
+      "width": 228,
+      "height": 34,
+      "fontSize": 28,
+      "lines": 1,
+      "lineTops": [
+        22
+      ]
+    },
+    {
+      "id": "date_month",
+      "x": 164,
+      "y": 169,
+      "width": 40,
+      "height": 32,
+      "fontSize": 28,
+      "lines": 1,
+      "lineTops": [
+        169
+      ]
+    },
+    {
+      "id": "date_day",
+      "x": 245,
+      "y": 169,
+      "width": 40,
+      "height": 32,
+      "fontSize": 28,
+      "lines": 1,
+      "lineTops": [
+        169
+      ]
+    },
+    {
+      "id": "mood",
+      "x": 52,
+      "y": 295,
+      "width": 359,
+      "height": 65,
+      "fontSize": 27,
+      "lines": 1,
+      "lineTops": []
+    },
+    {
+      "id": "diary",
+      "x": 95,
+      "y": 493,
+      "width": 480,
+      "height": 234,
+      "fontSize": 28,
+      "lines": 7,
+      "lineTops": [
+        493,
+        527,
+        562,
+        595,
+        627,
+        661,
+        695
+      ]
+    },
+    {
+      "id": "good",
+      "x": 85,
+      "y": 952,
+      "width": 213,
+      "height": 139,
+      "fontSize": 28,
+      "lines": 4,
+      "lineTops": [
+        952,
+        988,
+        1022,
+        1058
+      ]
+    },
+    {
+      "id": "bad",
+      "x": 393,
+      "y": 952,
+      "width": 226,
+      "height": 139,
+      "fontSize": 28,
+      "lines": 4,
+      "lineTops": [
+        952,
+        988,
+        1022,
+        1058
+      ]
+    },
+    {
+      "id": "question",
+      "x": 860,
+      "y": 145,
+      "width": 430,
+      "height": 66,
+      "fontSize": 30,
+      "lines": 2,
+      "lineTops": [
+        145,
+        177
+      ]
+    },
+    {
+      "id": "answer_0",
+      "x": 900,
+      "y": 291,
+      "width": 148,
+      "height": 67,
+      "fontSize": 28,
+      "lines": 2,
+      "lineTops": [
+        291,
+        327
+      ]
+    },
+    {
+      "id": "author_0",
+      "x": 883,
+      "y": 381,
+      "width": 150,
+      "height": 29,
+      "fontSize": 24,
+      "lines": 1,
+      "lineTops": [
+        381
+      ]
+    },
+    {
+      "id": "answer_1",
+      "x": 1138,
+      "y": 291,
+      "width": 158,
+      "height": 67,
+      "fontSize": 28,
+      "lines": 2,
+      "lineTops": [
+        291,
+        327
+      ]
+    },
+    {
+      "id": "author_1",
+      "x": 1120,
+      "y": 381,
+      "width": 157,
+      "height": 29,
+      "fontSize": 24,
+      "lines": 1,
+      "lineTops": [
+        381
+      ]
+    },
+    {
+      "id": "answer_2",
+      "x": 900,
+      "y": 443,
+      "width": 148,
+      "height": 66,
+      "fontSize": 28,
+      "lines": 2,
+      "lineTops": [
+        443,
+        478
+      ]
+    },
+    {
+      "id": "author_2",
+      "x": 883,
+      "y": 533,
+      "width": 150,
+      "height": 29,
+      "fontSize": 24,
+      "lines": 1,
+      "lineTops": [
+        533
+      ]
+    },
+    {
+      "id": "answer_3",
+      "x": 1138,
+      "y": 443,
+      "width": 158,
+      "height": 66,
+      "fontSize": 28,
+      "lines": 2,
+      "lineTops": [
+        443,
+        478
+      ]
+    },
+    {
+      "id": "author_3",
+      "x": 1120,
+      "y": 533,
+      "width": 157,
+      "height": 29,
+      "fontSize": 24,
+      "lines": 1,
+      "lineTops": [
+        533
+      ]
+    },
+    {
+      "id": "answer_4",
+      "x": 907,
+      "y": 595,
+      "width": 383,
+      "height": 65,
+      "fontSize": 28,
+      "lines": 2,
+      "lineTops": [
+        595,
+        629
+      ]
+    },
+    {
+      "id": "author_4",
+      "x": 940,
+      "y": 684,
+      "width": 278,
+      "height": 29,
+      "fontSize": 24,
+      "lines": 1,
+      "lineTops": [
+        684
+      ]
+    },
+    {
+      "id": "best_topic",
+      "x": 1030,
+      "y": 746,
+      "width": 238,
+      "height": 36,
+      "fontSize": 30,
+      "lines": 1,
+      "lineTops": [
+        746
+      ]
+    },
+    {
+      "id": "best1",
+      "x": 890,
+      "y": 813,
+      "width": 395,
+      "height": 36,
+      "fontSize": 30,
+      "lines": 1,
+      "lineTops": [
+        813
+      ]
+    },
+    {
+      "id": "best2",
+      "x": 890,
+      "y": 859,
+      "width": 395,
+      "height": 36,
+      "fontSize": 30,
+      "lines": 1,
+      "lineTops": [
+        859
+      ]
+    },
+    {
+      "id": "best3",
+      "x": 890,
+      "y": 905,
+      "width": 395,
+      "height": 36,
+      "fontSize": 30,
+      "lines": 1,
+      "lineTops": [
+        905
+      ]
+    },
+    {
+      "id": "tomorrow",
+      "x": 950,
+      "y": 1046,
+      "width": 228,
+      "height": 34,
+      "fontSize": 28,
+      "lines": 1,
+      "lineTops": [
+        1046
+      ]
+    }
+  ],
+  "moodCenters": [
+    [
+      84,
+      327
+    ],
+    [
+      157,
+      327
+    ],
+    [
+      229,
+      327
+    ],
+    [
+      303,
+      327
+    ],
+    [
+      378,
+      327
+    ]
+  ],
+  "todayPlate": [
+    155,
+    16,
+    248,
+    44
+  ],
+  "tomorrowPlate": [
+    940,
+    1040,
+    248,
+    44
+  ],
+  "embeddedMiniBounds": [
+    1190,
+    954,
+    142,
+    207
+  ]
+}
