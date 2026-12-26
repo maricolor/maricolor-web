@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>交換日記の紙面デザイン候補</title>
+<style>
+body{margin:0;background:#f4f3f0;color:#3f4650;font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic",sans-serif;line-height:1.6}
+main{max-width:1100px;margin:auto;padding:24px 16px 48px}
+h1{font-size:1.4rem;margin:0 0 16px}
+fieldset{border:0;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px}
+legend{font-size:.85rem;margin-bottom:4px}
+label{position:relative;cursor:pointer}
+input{position:absolute;opacity:0}
+label span{display:block;padding:8px 14px;border:1.5px solid #9aa5b1;border-radius:8px;background:#fff}
+input:checked+span{background:#3f4650;border-color:#3f4650;color:#fff}
+input:focus-visible+span{outline:3px solid #4e8ff5;outline-offset:2px}
+img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 3px 14px #0003}
+</style>
+</head>
+<body><main>
+<h1>交換日記の紙面デザイン候補</h1>
+<form id="f">
+<fieldset><legend>デザイン</legend>
+<label><input type="radio" name="t" value="heisei-retro" checked><span>平成レトロ</span></label>
+<label><input type="radio" name="t" value="stationery"><span>放課後文房具</span></label>
+<label><input type="radio" name="t" value="doodle"><span>手描き落書き</span></label>
+<label><input type="radio" name="t" value="otona-kawaii"><span>大人かわいい</span></label>
+<label><input type="radio" name="t" value="simple"><span>シンプル</span></label></fieldset>
+<fieldset><legend>人数</legend>
+<label><input type="radio" name="n" value="2" checked><span>2人</span></label>
+<label><input type="radio" name="n" value="3"><span>3人</span></label>
+<label><input type="radio" name="n" value="4"><span>4人</span></label>
+<label><input type="radio" name="n" value="5"><span>5人</span></label>
+<label><input type="radio" name="n" value="6"><span>6人</span></label></fieldset>
+<fieldset><legend>表示</legend>
+<label><input type="radio" name="v" value="preview" checked><span>記入例</span></label>
+<label><input type="radio" name="v" value="paper"><span>台紙だけ</span></label></fieldset>
+</form>
+<a id="a"><img id="i" width="1346" height="1168" alt=""></a>
+</main>
+<script>
+const form=document.getElementById('f'),img=document.getElementById('i'),link=document.getElementById('a');
+function show(){const d=new FormData(form),src=`papers/${d.get('v')}-${d.get('t')}-${d.get('n')}.${d.get('v')==='paper'?'png':'jpg'}`;img.src=link.href=src;
+img.alt=[...form.querySelectorAll('input:checked')].map(e=>e.nextElementSibling.textContent).join('・')+'の紙面'}
+form.addEventListener('change',show);show();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+  "name": "maricolor-diary-papers",
+  "private": true,
+  "scripts": { "build": "node build.js" },
+  "dependencies": {
+    "@fontsource/hachi-maru-pop": "^5.0.0",
+    "@fontsource/kaisei-decol": "^5.0.0",
+    "@fontsource/kiwi-maru": "^5.0.0",
+    "@fontsource/mochiy-pop-one": "^5.0.0",
+    "@fontsource/yomogi": "^5.0.0",
+    "@fontsource/zen-maru-gothic": "^5.0.0"
+  }
+}
