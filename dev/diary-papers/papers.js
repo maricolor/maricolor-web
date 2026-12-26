@@ -45,38 +45,96 @@ function tape(x, y, w, h, rot, fill, base = '#fff', o = .9) {
 const spine = (c, o) => `<linearGradient id="spine"><stop offset="0" stop-color="${c}" stop-opacity="0"/><stop offset=".48" stop-color="${c}" stop-opacity="${o}"/><stop offset=".52" stop-color="${c}" stop-opacity="${o}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient>`;
 const spineRect = '<rect x="649" y="0" width="48" height="1168" fill="url(#spine)"/>';
 
-/* ---------- 1. 平成レトロ ---------- */
+/* ---------- 1. 平成レトロ(平成女児) ---------- */
 function retro() {
-  const R = rng(7), P = ['#ff5fa8', '#9b7bf0', '#28b9c9', '#ff9a3d', '#4e9bf5', '#e86ad0'];
-  const F = "'Mochiy Pop One'";
-  let clip = 0;
-  const seal = (d, x, y, r, rot, c1, c2) => { // ラメ入りシール
-    const id = `s${clip++}`; let g = '';
-    for (let i = 0; i < r * 2.6; i++) g += circle((R() - .5) * 2.4 * r, (R() - .5) * 2.4 * r, .6 + R() * 1.7, `fill="${['#fff', '#fff6b0', '#ffd0ee', '#c9f6ff'][Math.floor(R() * 4)]}" opacity="${f(.55 + R() * .45)}"`);
-    return at(x, y, rot, `<linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><clipPath id="${id}"><path d="${d}"/></clipPath>
-      <path d="${d}" fill="#fff" stroke="#fff" stroke-width="11" stroke-linejoin="round" filter="url(#sh)"/><path d="${d}" fill="url(#${id}g)" stroke="${c2}" stroke-width="2" stroke-linejoin="round"/><g clip-path="url(#${id})">${g}</g>
-      <ellipse cx="${f(-r * .36)}" cy="${f(-r * .34)}" rx="${f(r * .2)}" ry="${f(r * .11)}" transform="rotate(-35 ${f(-r * .36)} ${f(-r * .34)})" fill="#fff" opacity=".9"/>`);
+  const R = rng(7), F = "'Mochiy Pop One'", OUT = '#d6117f';
+  const P = ['#ff3d9e', '#9a5cf5', '#12b5d4', '#ff8a1f', '#3f8cff', '#ff4fc3'];
+  const LT = ['#ff9fd2', '#cdb0ff', '#8feaf5', '#ffd08a', '#a6d0ff', '#ffb0e8'];
+  const TINT = ['#fff5fb', '#faf6ff', '#f2fdff', '#fffaf0', '#f4f9ff', '#fff4fc'];
+  let uid = 0;
+  const grad = (c1, c2, c3) => { const id = `g${uid++}`; return [`url(#${id})`, `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".5" stop-color="${c2}"/><stop offset="1" stop-color="${c3 || c2}"/></linearGradient>`]; };
+  const shine = (x, y, rx, ry, rot = -35) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${x} ${y})" fill="#fff" opacity=".92"/>`;
+  const put = (x, y, s, rot, b) => `<g filter="url(#die)">${at(x, y, rot, b, s)}</g>`;
+  const eye = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="5" ry="6.6" fill="#5b2350"/><circle cx="${x - 1.6}" cy="${y - 2.4}" r="2" fill="#fff"/><circle cx="${x + 1.6}" cy="${y + 2.6}" r="1.1" fill="#fff"/>`;
+
+  // ---- シール ----
+  const gem = (d, r, i) => { const [g, def] = grad('#fff', LT[i], P[i]); return `${def}<path d="${d}" fill="${g}" stroke="${P[i]}" stroke-width="2.4" stroke-linejoin="round"/><path d="${d}" transform="scale(.6)" fill="${LT[i]}" fill-opacity=".45" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>${shine(-r * .38, -r * .36, r * .22, r * .11)}<path d="${twinkleD(r * .3)}" transform="translate(${r * .42} ${r * .1})" fill="#fff"/>`; };
+  const glit = (d, r, i) => { const id = `c${uid++}`, [g, def] = i === 3 ? grad('#fff27a', '#ffc400') : grad(LT[i], P[i]); return `${def}<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${g}" stroke="${P[i]}" stroke-width="2.4" stroke-linejoin="round"/><rect x="${-r * 1.3}" y="${-r * 1.3}" width="${r * 2.6}" height="${r * 2.6}" fill="url(#lame)" clip-path="url(#${id})"/>${shine(-r * .36, -r * .34, r * .22, r * .11)}`; };
+  const heart = (i, r = 26) => glit(heartD(r), r, i), jewel = (i, r = 24) => gem(heartD(r), r, i), star = (i, r = 28) => glit(starD(r, .58), r, i);
+  const bow = (i) => { const [g, def] = grad(LT[i], P[i]); return `${def}<g fill="${g}" stroke="${P[i]}" stroke-width="2.6" stroke-linejoin="round"><path d="M-3 6L-26 36L-14 34L-9 42L6 8Z"/><path d="M3 6L26 36L14 34L9 42L-6 8Z"/><path d="M0 0C-16-26-46-28-46-6C-46 20-18 18 0 4Z"/><path d="M0 0C16-26 46-28 46-6C46 20 18 18 0 4Z"/></g><g fill="#fff" opacity=".9"><circle cx="-34" cy="-8" r="3.4"/><circle cx="-22" cy="4" r="3.4"/><circle cx="-20" cy="-10" r="2.6"/><circle cx="34" cy="-8" r="3.4"/><circle cx="22" cy="4" r="3.4"/><circle cx="20" cy="-10" r="2.6"/></g>${rect(-9, -9, 18, 19, 7, `fill="${LT[i]}" stroke="${P[i]}" stroke-width="2.6"`)}`; };
+  const cherry = () => `<path d="M-15 10Q-10-18 10-32Q14-10 17 8" fill="none" stroke="#2f9e4f" stroke-width="4" stroke-linecap="round"/><path d="M10-32Q34-44 42-24Q24-14 10-32Z" fill="#7ddb7d" stroke="#2f9e4f" stroke-width="2.4"/><circle cx="-16" cy="22" r="16" fill="#ff3b6b" stroke="#c9124a" stroke-width="2.4"/><circle cx="18" cy="20" r="16" fill="#ff3b6b" stroke="#c9124a" stroke-width="2.4"/>${shine(-22, 15, 5, 3)}${shine(12, 13, 5, 3)}`;
+  const berry = () => `<path d="M0 34C-30 18-32-14-14-16Q0-20 14-16C32-14 30 18 0 34Z" fill="#ff4a78" stroke="#c9124a" stroke-width="2.4"/>${[[-12, -2], [2, -4], [14, 0], [-7, 10], [7, 10], [0, 22]].map(([a, b]) => `<ellipse cx="${a}" cy="${b}" rx="1.8" ry="2.8" fill="#fff3a0"/>`).join('')}<path d="M0-12L-20-10L-11-20L-14-31L0-22L14-31L11-20L20-10Z" fill="#7ddb7d" stroke="#2f9e4f" stroke-width="2.4" stroke-linejoin="round"/>${shine(-18, 2, 4, 2.4, -60)}`;
+  const butterfly = (i, j) => { const [g, d] = grad('#fff', LT[i], P[i]), w = `<path d="M2-2C14-36 46-34 42-10C40 6 18 6 2 2Z"/><path d="M2 2C24 4 34 14 26 27C16 36 4 18 2 2Z"/>`; return `${d}<g fill="${g}" stroke="${P[i]}" stroke-width="2.6" stroke-linejoin="round">${w}<g transform="scale(-1 1)">${w}</g></g>${[-1, 1].map((q) => `<circle cx="${q * 28}" cy="-14" r="5" fill="${LT[j]}"/><circle cx="${q * 17}" cy="16" r="3.6" fill="${LT[j]}"/>`).join('')}<path d="M0-10V16M0-10Q-3-24-11-27M0-10Q3-24 11-27" fill="none" stroke="#7a2f8f" stroke-width="3.4" stroke-linecap="round"/>`; };
+  const crown = () => `<path d="M-32 20L-37-15L-17 1L0-26L17 1L37-15L32 20Z" fill="#ffdc3d" stroke="#e8900c" stroke-width="2.6" stroke-linejoin="round"/><path d="M-32 20H32V28H-32Z" fill="#ffb81f" stroke="#e8900c" stroke-width="2.6" stroke-linejoin="round"/><circle cx="-37" cy="-17" r="5" fill="#ff4fa8"/><circle cx="0" cy="-28" r="6" fill="#ff4fa8"/><circle cx="37" cy="-17" r="5" fill="#ff4fa8"/>${at(0, 9, 0, `<path d="${heartD(8)}" fill="#ff3d9e"/>`)}<circle cx="-18" cy="12" r="3.6" fill="#38c9e6"/><circle cx="18" cy="12" r="3.6" fill="#38c9e6"/>`;
+  const lolly = (i) => `<path d="M0 18V58" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M0 18V58" stroke="${LT[i]}" stroke-width="3" stroke-dasharray="6 6"/><circle r="25" fill="${LT[i]}" stroke="${P[i]}" stroke-width="2.6"/><path d="M0 0C5-6 13 0 9 8C3 17-13 13-14 0C-14-16 6-22 17-13" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>${at(0, 36, 0, bow(i), .4)}`;
+  const ice = () => `<path d="M-19 4L0 48L19 4Z" fill="#ffce85" stroke="#dc8b2c" stroke-width="2.6" stroke-linejoin="round"/><path d="M-12 20L10 6M-6 33L15 13M12 20L-10 6M6 33L-15 13" stroke="#dc8b2c" stroke-width="1.8"/><path d="M-25 4C-28-32 28-32 25 4Q18 14 12 5Q5 15-1 5Q-8 14-13 5Q-19 13-25 4Z" fill="#ff9fd2" stroke="#ff3d9e" stroke-width="2.6"/>${[[-10, -10, 20, '#12b5d4'], [3, -16, -30, '#ffe23d'], [12, -5, 60, '#fff'], [-2, -3, -10, '#9a5cf5']].map(([a, b, r, c]) => `<rect x="${a}" y="${b}" width="8" height="3.4" rx="1.7" transform="rotate(${r} ${a} ${b})" fill="${c}"/>`).join('')}<circle cx="0" cy="-28" r="7" fill="#ff3b6b" stroke="#c9124a" stroke-width="2"/>`;
+  const phone = () => `${rect(-20, -58, 40, 54, 8, 'fill="#ff86c6" stroke="#d6117f" stroke-width="2.6"')}${rect(-14, -51, 28, 34, 3, 'fill="#c8f6ff" stroke="#fff" stroke-width="2"')}${at(0, -34, 0, `<path d="${heartD(9)}" fill="#ff3d9e"/>`)}${rect(-20, -4, 40, 54, 8, 'fill="#ff86c6" stroke="#d6117f" stroke-width="2.6"')}${rect(-13, -7, 26, 7, 3, 'fill="#d6117f"')}<circle cx="0" cy="9" r="6.4" fill="#fff" stroke="#d6117f" stroke-width="1.6"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => rect(-14 + (k % 3) * 10, 19 + Math.floor(k / 3) * 9, 8, 6, 2.5, `fill="${['#fff', '#fff6b0', '#c8f6ff'][k % 3]}"`)).join('')}<path d="M20-50Q38-48 35-28" fill="none" stroke="#9a5cf5" stroke-width="3"/>${at(35, -17, 0, `<path d="${starD(12, .58)}" fill="#ffe23d" stroke="#e8900c" stroke-width="2" stroke-linejoin="round"/>`)}<path d="M-14-60V-70" stroke="#d6117f" stroke-width="5" stroke-linecap="round"/>`;
+  const face = `${eye(-14, 2)}${eye(14, 2)}<ellipse cx="-24" cy="12" rx="6" ry="4" fill="#ff8fc0" opacity=".8"/><ellipse cx="24" cy="12" rx="6" ry="4" fill="#ff8fc0" opacity=".8"/>`;
+  const bunny = () => `<g fill="#fff" stroke="#c98adf" stroke-width="2.8"><path d="M-22-20C-40-70-14-84-6-28Z"/><path d="M22-20C34-56 58-62 50-40C44-26 32-24 24-12Z"/></g><path d="M-19-32C-25-58-15-64-11-32Z" fill="#ffc2e2"/><ellipse cx="0" cy="4" rx="37" ry="31" fill="#fff" stroke="#c98adf" stroke-width="2.8"/>${face}${at(0, 9, 0, `<path d="${heartD(4)}" fill="#ff3d9e"/>`)}<path d="M-6 15Q-3 20 0 15Q3 20 6 15" fill="none" stroke="#8a4a86" stroke-width="2.2" stroke-linecap="round"/>${at(-18, -25, -14, bow(0), .52)}`;
+  const bear = () => `<g fill="#e3b487" stroke="#a8683a" stroke-width="2.8"><circle cx="-27" cy="-22" r="13"/><circle cx="27" cy="-22" r="13"/><ellipse cx="0" cy="4" rx="38" ry="32"/></g><circle cx="-27" cy="-22" r="6" fill="#ffc2e2"/><circle cx="27" cy="-22" r="6" fill="#ffc2e2"/>${face}<ellipse cx="0" cy="14" rx="12" ry="9" fill="#fff3e2"/><ellipse cx="0" cy="10" rx="4.4" ry="3.2" fill="#7a4526"/><path d="M-5 16Q0 21 5 16" fill="none" stroke="#7a4526" stroke-width="2.2" stroke-linecap="round"/>${at(0, -29, 0, crown(), .5)}`;
+  const note8 = (i) => `<path d="M-10 18V-20L16-26V12" fill="none" stroke="${P[i]}" stroke-width="6" stroke-linejoin="round"/><ellipse cx="-16" cy="19" rx="9" ry="7" fill="${P[i]}"/><ellipse cx="10" cy="13" rx="9" ry="7" fill="${P[i]}"/>`;
+  const stone = (x, y, i, r = 5) => circle(x, y, r, `fill="${LT[i]}" stroke="${P[i]}" stroke-width="1.2"`) + `<path d="M${f(x - r * .5)} ${f(y)}L${f(x)} ${f(y - r * .6)}L${f(x + r * .5)} ${f(y)}L${f(x)} ${f(y + r * .6)}Z" fill="#fff" opacity=".85"/>`;
+  const stones = (x1, y1, x2, y2, i, gap = 13) => { const n = Math.round(Math.hypot(x2 - x1, y2 - y1) / gap); let s = ''; for (let k = 0; k <= n; k++) s += stone(x1 + (x2 - x1) * k / n, y1 + (y2 - y1) * k / n, i < 0 ? k % 6 : i, 4.6); return s; };
+
+  // ---- ぷっくり文字: 1文字ずつ色と傾きを変え、ふちどりを3重にする ----
+  const puffy = (x, y, s, size, o = {}) => {
+    const cs = [...s], set = o.cols || [0, 3, 2, 1, 5, 4], line2 = o.out || OUT;
+    const rot = cs.map((_, k) => (k % 2 ? 6 : -6)).join(' '), dy = cs.map((_, k) => (k ? (k % 2 ? 4 : -4) : 0)).join(' ');
+    const body = (fill) => cs.map((c, k) => `<tspan${fill ? ` fill="${P[set[k % set.length]]}"` : ''}>${c === ' ' ? '&#8194;' : c}</tspan>`).join('');
+    const a = `x="${x}" y="${y}" dy="${dy}" rotate="${rot}" font-size="${size}" font-family="${F}" text-anchor="${o.anchor || 'middle'}" letter-spacing="${o.sp ?? 2}" xml:space="preserve" stroke-linejoin="round"`;
+    return `<text ${a} fill="${line2}" stroke="${line2}" stroke-width="${size * .4}">${body()}</text><text ${a} fill="#fff" stroke="#fff" stroke-width="${size * .25}">${body()}</text><text ${a}>${body(1)}</text><text ${a} fill="url(#gloss)">${body()}</text>`;
   };
-  const star = (x, y, r, rot, a = '#ffe45c', b = '#ffab2e') => seal(starD(r, .56), x, y, r, rot, a, b);
-  const heart = (x, y, r, rot, a = '#ff9fcf', b = '#ff3d94') => seal(heartD(r), x, y, r, rot, a, b);
-  const frame = (x, y, w, h, i) => { const c = P[i % P.length]; return `<path d="${scallop(x + 6, y + 6, w - 12, h - 12)}" fill="#fff" stroke="${c}" stroke-width="4"/>` + rect(x + 11, y + 11, w - 22, h - 22, 10, `fill="none" stroke="${c}" stroke-width="1.8" stroke-dasharray="6 5" opacity=".55"`); };
-  const pop = (x, y, s, size, c, a = '') => text(x, y, s, size, F, `fill="${c}" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke" ${a}`);
+  const tag = (x, y, s, i, rot, size = 19) => { const w = [...s].length * size + 26; return put(x, y, 1, rot, rect(-w / 2, -17, w, 34, 17, `fill="${P[i]}" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"`) + text(0, size * .37, s, size, F, 'fill="#fff" text-anchor="middle"')); };
+
+  const box = (x, y, w, h, i) => { // レース → 虹色ラメのふち → 水玉の紙
+    let s = `<path d="${scallop(x + 5, y + 5, w - 10, h - 10, 19)}" fill="#fff" stroke="${P[i]}" stroke-width="2.4" filter="url(#sh)"/>`;
+    const nx = Math.round((w - 10) / 19), ny = Math.round((h - 10) / 19);
+    for (let k = 0; k < nx; k++) [y + 3, y + h - 3].forEach((q) => { s += circle(x + 5 + (k + .5) * (w - 10) / nx, q, 2.3, `fill="${P[i]}"`); });
+    for (let k = 0; k < ny; k++) [x + 3, x + w - 3].forEach((q) => { s += circle(q, y + 5 + (k + .5) * (h - 10) / ny, 2.3, `fill="${P[i]}"`); });
+    return s + rect(x + 10, y + 10, w - 20, h - 20, 13, `fill="${TINT[i]}" stroke="url(#edge${i})" stroke-width="6"`) + rect(x + 10, y + 10, w - 20, h - 20, 13, 'fill="none" stroke="url(#lame)" stroke-width="6"');
+  };
+  const edge = LT.map((c, i) => `<linearGradient id="edge${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P[i]}"/><stop offset=".35" stop-color="${LT[(i + 1) % 6]}"/><stop offset=".65" stop-color="${P[i]}"/><stop offset="1" stop-color="${LT[(i + 2) % 6]}"/></linearGradient>`).join('');
+  let lame = ''; for (let i = 0; i < 95; i++) lame += circle(R() * 90, R() * 90, .5 + R() * 1.5, `fill="${['#fff', '#fff9c4', '#ffe1f4', '#d8fbff'][Math.floor(R() * 4)]}" opacity="${f(.5 + R() * .5)}"`);
+
   return {
-    title: '平成レトロ', ink: '#5a3550', rule: (x1, y, x2, i) => line(x1, y, x2, y, `stroke="${P[i % 6]}" stroke-width="1.8" stroke-dasharray="7 5" opacity=".6"`),
-    defs: gingham('bgL', '#ff7dbb', 26) + gingham('bgR', '#a58bf5', 26) + gingham('tp', '#ff5fa8', 7, .4) + gingham('tb', '#28b9c9', 7, .4) + spine('#8b3b78', .3) + '<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#7a2f66" flood-opacity=".32"/></filter>',
-    bg: () => { let s = rect(0, 0, 673, H, 0, 'fill="#fff3f9"') + rect(673, 0, 673, H, 0, 'fill="#f7f3ff"') + rect(0, 0, 673, H, 0, 'fill="url(#bgL)"') + rect(673, 0, 673, H, 0, 'fill="url(#bgR)"'); for (let i = 0; i < 46; i++) s += at(R() * W, R() * H, 0, `<path d="${twinkleD(7 + R() * 9)}" fill="#fff"/>`); return s + spineRect; },
-    frame: (k, x, y, w, h, i) => frame(x, y, w, h, i),
-    label: (x, y, s, i) => text(x, y, s, 23, F, `fill="${P[i % 6]}"`),
-    head: (x, y, w0, s, i, k, w = k === 'best' ? 178 : w0) => `<rect x="${x + 14}" y="${y + 14}" width="${w - 28}" height="50" rx="12" fill="${P[i % 6]}"/><rect x="${x + 14}" y="${y + 14}" width="${w - 28}" height="50" rx="12" fill="url(#hd)"/>` + text(x + w / 2, y + 49, s, 28, F, 'fill="#fff" text-anchor="middle" letter-spacing="2"'),
-    extraDefs: '<pattern id="hd" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="20" fill="#fff" opacity=".16"/></pattern>',
-    ring: (x, y, i) => circle(x, y, 26, `fill="#fff" stroke="${['#ff5fa8', '#ff9a3d', '#48c78e', '#4e9bf5', '#9b7bf0'][i]}" stroke-width="4"`),
-    bullet: (x, y, i) => at(x, y, 0, `<path d="${i % 2 ? starD(12, .55) : heartD(11)}" fill="${P[i % 6]}"/>`),
-    rank: (x, y, i) => at(x, y, 0, `<path d="${starD(32, .62)}" fill="${['#ffb92e', '#8fb4ea', '#f09a6a'][i]}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>` + text(0, 10, i + 1, 25, F, 'fill="#fff" text-anchor="middle"')),
-    deco: (spare) => tape(560, 1122, 150, 32, -5, 'url(#tp)') + tape(770, 1128, 130, 30, 4, 'url(#tb)')
-      + heart(92, 1100, 34, -14) + star(180, 1108, 34, 10) + heart(262, 1098, 25, 12, '#d9c4ff', '#8a63ee') + star(338, 1108, 27, -12, '#b8f3f0', '#25b5c5') + heart(414, 1100, 32, 8, '#ffc9a8', '#ff7a4d')
-      + star(1128, 1068, 34, -10, '#ffc4e3', '#ff5fa8') + heart(1208, 1076, 36, 10, '#c9e2ff', '#4e8ff5') + star(1282, 1066, 27, 14)
-      + star(622, 236, 24, 14) + heart(1292, 54, 22, 14) + star(50, 762, 21, -14, '#b8f3f0', '#25b5c5') + heart(1294, 1002, 20, -10)
-      + (spare ? heart(spare.x + 105, spare.y + spare.h / 2, 38, -12) + star(spare.x + 195, spare.y + spare.h / 2, 36, 12) : ''),
+    title: '平成レトロ', ink: '#5b2350',
+    rule: (x1, y, x2, i) => line(x1, y, x2, y, `stroke="${P[i % 6]}" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round" opacity=".8"`),
+    defs: gingham('bgL', '#ff4fae', 24, .34) + gingham('bgR', '#4fc4f0', 24, .3) + spine('#a02a80', .3) + edge
+      + `<pattern id="lame" width="90" height="90" patternUnits="userSpaceOnUse">${lame}</pattern><linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset=".12" stop-color="#fff" stop-opacity=".75"/><stop offset=".52" stop-color="#fff" stop-opacity=".12"/><stop offset=".56" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="skyL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc0e2"/><stop offset=".5" stop-color="#ffe0f2"/><stop offset="1" stop-color="#e6c6ff"/></linearGradient><linearGradient id="skyR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff0ff"/><stop offset=".5" stop-color="#e2e0ff"/><stop offset="1" stop-color="#ffc6ea"/></linearGradient>
+      <filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#8a1f6a" flood-opacity=".3"/></filter>
+      <filter id="die" x="-30%" y="-30%" width="160%" height="160%"><feMorphology in="SourceAlpha" operator="dilate" radius="3.6" result="m"/><feGaussianBlur in="m" stdDeviation=".7" result="b"/><feComponentTransfer in="b" result="e"><feFuncA type="linear" slope="3" intercept="-1"/></feComponentTransfer><feFlood flood-color="#fff"/><feComposite in2="e" operator="in" result="w"/><feDropShadow in="w" dx="1" dy="3" stdDeviation="1.8" flood-color="#8a1f6a" flood-opacity=".38" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`,
+    bg: () => { let s = rect(0, 0, 673, H, 0, 'fill="url(#skyL)"') + rect(673, 0, 673, H, 0, 'fill="url(#skyR)"') + rect(0, 0, 673, H, 0, 'fill="url(#bgL)"') + rect(673, 0, 673, H, 0, 'fill="url(#bgR)"') + rect(0, 0, W, H, 0, 'fill="url(#lame)"');
+      for (let i = 0; i < 90; i++) { const x = R() * W, y = R() * H, r = 6 + R() * 9; s += at(x, y, R() * 50 - 25, `<path d="${[heartD(r), starD(r, .55), twinkleD(r * 1.5)][i % 3]}" fill="${['#fff', LT[i % 6], '#fff'][i % 3]}" opacity=".95"/>`); }
+      return s + spineRect + stones(16, 16, 640, 16, -1, 15) + stones(706, 16, 1330, 16, -1, 15) + stones(16, 31, 16, 1152, -1, 15) + stones(1330, 31, 1330, 1152, -1, 15); },
+    frame: (k, x, y, w, h, i) => box(x, y, w, h, i % 6),
+    label: (x, y, s, i) => text(x, y, s, 23, F, `fill="${P[i % 6]}" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round"`),
+    head: (x, y, w, s, i, k) => {
+      if (k === 'best') return puffy(x + 24, y + 58, s, 36, { anchor: 'start', sp: 0 });
+      const small = k === 'good' || k === 'bad', cx = x + w / 2;
+      return puffy(cx, y + (small ? 54 : 58), s, small ? 26 : 39, { sp: small ? 0 : 3, cols: k === 'good' ? [0, 3, 5] : k === 'bad' ? [4, 1, 2] : undefined, out: k === 'bad' ? '#4a35b8' : OUT });
+    },
+    ring: (x, y, i) => petals(8, 23, 8.5, 9, `fill="${LT[[0, 3, 2, 4, 1][i]]}"`).replace(/^/, `<g transform="translate(${x} ${y})">`) + '</g>' + circle(x, y, 25, `fill="#fff" stroke="${P[[0, 3, 2, 4, 1][i]]}" stroke-width="3.4"`),
+    bullet: (x, y, i, k) => at(x, y, -8, i % 2 && k !== 'good' ? star(i % 6, 13) : jewel(i % 6, 11)),
+    rank: (x, y, i) => put(x, y + 5, .92, -5, star([3, 4, 5][i], 32) + text(0, 11, i + 1, 27, F, 'fill="#fff" stroke="#8a1f6a" stroke-width="5" paint-order="stroke" text-anchor="middle"') + (i ? '' : at(0, -29, 0, crown(), .5))),
+    deco: (spare, L) => {
+      const n = L.participantCount; let s = '';
+      const g = (...a) => { s += put(...a); };
+      // 見出しの左右
+      g(98, 262, .72, -12, bow(0)); g(158, 262, .62, 10, cherry()); g(522, 262, .74, 10, butterfly(1, 0)); g(588, 262, .72, 8, star(3));
+      g(764, 84, .72, -10, crown()); g(1238, 84, .66, 12, berry()); g(1282, 62, .74, 14, heart(0));
+      // 欄の角
+      g(50, 216, .7, -16, heart(2)); g(630, 740, .82, 14, jewel(1)); g(46, 746, .74, -14, star(3)); g(343, 782, .72, 0, bow(5)); g(1306, 692, .66, 10, bow(0)); g(386, 50, .62, 12, star(3)); g(632, 122, .7, 12, jewel(5));
+      // 回答欄の右上
+      L.cells.forEach((c, i) => { const y = c.y + 25, x = c.x + c.w, it = [() => cherry(), () => butterfly(5, 3), () => berry(), () => jewel(4), () => note8(2), () => bow(1)][i];
+        if (n <= 3) { g(x - 38, y + 4, .62, 8, it()); g(x - 86, y + 2, .5, -8, star((i + 3) % 6)); s += tag(x - 196, y + 1, ['ずっとなかよし', 'ラブラブ', 'ナイショだよ'][i], (i + 1) % 6, -3, 17); } else g(x - 36, y, .5, 8, it()); });
+      // 下のシール帯
+      g(78, 1106, .86, -6, bunny()); s += tag(196, 1072, 'なかよし', 0, -5); g(156, 1128, .8, 10, heart(5)); g(218, 1124, .82, -8, cherry()); g(280, 1096, .84, 6, lolly(1)); g(338, 1112, .74, 10, phone()); g(404, 1086, .82, -10, butterfly(2, 0)); g(400, 1138, .62, 8, jewel(3)); g(458, 1112, .84, -4, ice()); s += tag(520, 1068, 'サイコー', 2, -3); g(514, 1126, .84, -12, star(3)); g(594, 1118, .88, 6, bear());
+      g(744, 1130, .72, -8, bow(1)); s += tag(866, 1130, 'トモダチ×2', 5, -3); g(974, 1130, .72, 8, berry()); g(1034, 1130, .8, -8, star(2)); g(1106, 1062, .9, -8, jewel(0)); g(1108, 1126, .78, 10, butterfly(1, 3)); g(1176, 1090, .82, 7, phone()); g(1258, 1102, 1, 5, bunny());
+      g(1062, 1032, .6, 12, bow(0));
+      if (spare) { const cx = spare.x + 146, cy = spare.y + spare.h / 2; g(cx - 50, cy + 14, 1, -8, bear()); g(cx + 50, cy - 18, .95, 10, heart(0)); g(cx + 64, cy + 34, .8, -8, star(3)); }
+      return s;
+    },
   };
 }
 
@@ -200,7 +258,7 @@ function paper(key, n) {
   [0, 1, 2].forEach((i) => { o += t.rank(756, 804 + i * 70, i) + rules(`best${i + 1}`, 5); });
   fr('tomorrow', 2); o += t.label(730, 1071, '明日の担当', 2);
   const spare = n === 5 ? { x: 1013, y: L.cells[4].y, h: L.cells[4].h } : null;
-  o += t.deco(spare);
+  o += t.deco(spare, L);
   return { title: t.title, ink: t.ink, layout: L, svg: `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${t.defs}${t.extraDefs || ''}</defs>${o}` };
 }
 module.exports = { paper, themes: Object.keys(themes) };
